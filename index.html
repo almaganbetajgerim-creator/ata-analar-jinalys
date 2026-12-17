@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бала болашағы – ортақ жауапкершілік</title>
+<meta name="claude:search" content="Интерактивті ата-аналар жиналысына арналған проектор беті: кезеңдер, таймер, «24 сағат» ойыны, «Ата-ана бағдаршамы» дауыс беру, жағдаят конверттері, «Жауапкершілік таразысы» және «Баламның төрт тірегі» үйі. Көк және сары түсті, үлкен әріпті, сыныпқа көрсетуге арналған.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a2b);--ink:light-dark(#10263d,#eef4fa);--blue:#0d4a7a;--deep:light-dark(#0d4a7a,#08223a);--sun:#f5b301;--soft:light-dark(#eef4fa,#11304d);--line:light-dark(#d5e2ee,#24496b);--red:#e0413a;--yel:#f5b301;--grn:#2e9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:800}
+h3{font-size:20px}
+button,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;background:var(--soft);color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header b{font-family:Montserrat;font-size:18px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:68px;z-index:4}
+nav button{flex:none;white-space:nowrap}
+nav button[aria-current=true]{background:var(--sun);color:#10263d}
+.timer{display:flex;align-items:center;gap:8px}
+.timer output{font:800 30px Montserrat;min-width:3.2em;text-align:center;color:var(--sun)}
+.timer output.end{color:#ff6b6b;animation:blink 1s infinite}
+.timer button{background:rgba(255,255,255,.15);color:#fff;min-width:44px;padding:6px 10px}
+@keyframes blink{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+section{display:none}section.on{display:block}
+.lead{font-size:19px;max-width:62ch;opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;min-height:60vh}
+.hero svg{width:100%;height:auto}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}header{position:static}nav{top:0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.steps button{text-align:start;background:var(--soft);padding:12px;border-radius:14px;display:block}
+.steps small{display:block;opacity:.7;font-weight:400}
+.note{background:var(--soft);border-radius:14px;padding:14px 18px;margin:16px 0}
+.say{border-inline-start:5px solid var(--sun);padding:6px 16px;font-style:italic;margin:16px 0}
+.prim{background:var(--blue);color:#fff}.acc{background:var(--sun);color:#10263d}
+/* 24h */
+.hrs{display:grid;gap:12px;max-width:760px}
+.hr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.hr input{width:100%;accent-color:var(--blue);height:28px}
+.hr b{font:800 22px Montserrat;text-align:end}
+.bar24{display:flex;height:54px;border-radius:12px;overflow:hidden;margin:22px 0 8px;background:var(--soft)}
+.bar24 div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;overflow:hidden;white-space:nowrap}
+.sum{font:800 34px Montserrat}.sum.bad{color:var(--red)}.sum.ok{color:var(--grn)}
+/* light */
+.stmt{font:700 clamp(24px,3.4vw,38px)/1.2 Montserrat;background:var(--deep);color:#fff;padding:28px;border-radius:20px;margin:16px 0;min-height:4.2em;display:flex;align-items:center}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lights button{min-height:96px;font-size:20px;color:#fff;border-radius:18px}
+.lights button span{display:block;font:800 36px Montserrat}
+.tally{margin-top:14px;display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+/* envelopes */
+.env{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.env button{min-height:130px;background:var(--sun);color:#10263d;font:800 30px Montserrat;border-radius:16px;position:relative}
+.env button.used{background:var(--soft);color:var(--ink);opacity:.6}
+.card{background:var(--soft);border-radius:20px;padding:24px;margin-top:18px;border:2px solid var(--sun)}
+.card p{font-size:22px;margin:.2em 0 .6em}
+/* scale */
+table{border-collapse:collapse;width:100%;max-width:900px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+th:nth-child(2),td:nth-child(2){text-align:start}
+td button{min-width:52px;font-size:20px}
+td button[aria-pressed=true]{background:var(--blue);color:#fff}
+/* house */
+.house{max-width:820px;margin:16px auto}
+.roof{width:0;height:0;border-left:410px solid transparent;border-right:410px solid transparent;border-bottom:120px solid var(--red);max-width:100%;margin:0 auto}
+.roofw{background:var(--red);color:#fff;text-align:center;font:800 22px Montserrat;padding:10px;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:56px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--soft);padding:8px}
+@media(max-width:640px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pil{background:var(--bg);border-radius:10px;padding:10px;min-height:220px;display:flex;flex-direction:column}
+.pil h3{color:var(--blue);font-size:17px}
+:root[data-theme=dark] .pil h3{color:var(--sun)}
+.pil ul{padding-inline-start:18px;margin:0 0 8px;flex:1;font-size:15px}
+.pil form{display:flex;gap:4px}.pil input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pil form button{padding:6px 10px}
+.base{background:var(--deep);color:#fff;text-align:center;padding:12px;font:700 18px Montserrat;border-radius:0 0 12px 12px}
+.final{background:var(--deep);color:#fff;border-radius:24px;padding:48px 28px;text-align:center}
+.final h2{font-size:clamp(28px,4.4vw,48px)}
+.final .say{border:0;font-size:20px;opacity:.9;max-width:60ch;margin:16px auto}
+</style>
+</head>
+<body>
+<header>
+  <b>Бала болашағы – ортақ жауапкершілік</b>
+  <div class="timer" aria-label="Таймер">
+    <button data-m="1">1′</button><button data-m="2">2′</button><button data-m="3">3′</button>
+    <output id="tm">0:00</output>
+    <button id="tgo" aria-label="Бастау/тоқтату">▶</button><button id="trs" aria-label="Тазалау">↺</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0">
+  <div class="hero">
+    <div>
+      <h1>Бала болашағы – ортақ жауапкершілік</h1>
+      <p class="lead">Ата-аналар жиналысы · «Әйтеке би көпсалалы колледжі» МКҚК. Бүгін баланың оқуы, қауіпсіздігі, тәрбиесі мен болашағы туралы бірге ойланамыз.</p>
+      <div class="say">Қайырлы күн, құрметті ата-аналар! Әр тапсырмада өз ойыңызды еркін білдіре аласыз.</div>
+      <button class="acc" data-go="1">Бастау →</button>
+      <div class="steps" id="steps"></div>
+    </div>
+    <svg viewBox="0 0 400 360" role="img" aria-label="Үй және төрт тірек">
+      <polygon points="200,20 380,140 20,140" fill="#e0413a"/>
+      <text x="200" y="115" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="22">Бала болашағы</text>
+      <g font-family="Montserrat" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">
+        <rect x="40" y="150" width="70" height="160" rx="6" fill="#0d4a7a"/><text x="75" y="235">Қатысу</text>
+        <rect x="125" y="150" width="70" height="160" rx="6" fill="#0d4a7a"/><text x="160" y="235">Үлгерім</text>
+        <rect x="210" y="150" width="70" height="160" rx="6" fill="#0d4a7a"/><text x="245" y="235">Қауіпсіздік</text>
+        <rect x="295" y="150" width="70" height="160" rx="6" fill="#0d4a7a"/><text x="330" y="235">Тәрбие</text>
+      </g>
+      <rect x="20" y="315" width="360" height="34" rx="6" fill="#f5b301"/>
+      <text x="200" y="338" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#10263d">Отбасы + Колледж</text>
+    </svg>
+  </div>
+</section>
+
+<section id="s1">
+  <h2>«24 сағат» – баламның бір күні</h2>
+  <p class="lead">Ата-аналардан сұраңыз: «Балаңыз бір тәулікте әр әрекетке қанша уақыт бөледі?» Жүгірткіні жылжытып, топтың орташа жауабын көрсетіңіз. Қосынды 24 сағат болуы керек.</p>
+  <div class="bar24" id="bar"></div>
+  <div class="sum" id="sum"></div>
+  <div class="hrs" id="hrs"></div>
+  <div class="note" id="tip24"></div>
+</section>
+
+<section id="s2">
+  <h2>«Ата-ана бағдаршамы»</h2>
+  <p class="lead">Пікірді оқыңыз, ата-аналар карточка көтереді. Көтерілген карточкаларды санап, батырманы басыңыз.</p>
+  <div class="stmt" id="stmt"></div>
+  <div class="lights">
+    <button style="background:var(--red)" data-c="0">Келіспеймін<span id="c0">0</span></button>
+    <button style="background:var(--yel);color:#10263d" data-c="1">Ойлану керек<span id="c1">0</span></button>
+    <button style="background:var(--grn)" data-c="2">Келісемін<span id="c2">0</span></button>
+  </div>
+  <div class="tally" id="tally"></div>
+  <div class="row">
+    <button id="sp">← Алдыңғы</button><button class="prim" id="sn">Келесі →</button>
+    <button id="sh">Түсініктеме</button><button id="sz">Санды тазалау</button>
+    <span id="sno"></span>
+  </div>
+  <div class="note" id="shint" hidden></div>
+</section>
+
+<section id="s3">
+  <h2>«Мен қандай шешім қабылдаймын?»</h2>
+  <p class="lead">Ата-ана конвертті таңдайды. Жағдаятты оқып, шешімін 2 минутта жазады. Сосын 2–3 ерікті пікір тыңдалады.</p>
+  <div class="env" id="env"></div>
+  <div class="card" id="sit" hidden></div>
+  <div class="say">Баланы кінәлаудан бұрын оның пікірін тыңдап, себебін анықтап, бірлесіп шешім қабылдау маңызды.</div>
+</section>
+
+<section id="s4">
+  <h2>«Жауапкершілік таразысы»</h2>
+  <p class="lead">Әр міндетке кім жауапты? Ата-аналардың көпшілігі таңдағанын басыңыз. Бірнешеуін таңдауға болады.</p>
+  <div class="scroll"><table id="tbl"><thead><tr><th>№</th><th>Міндет</th><th>Ата-ана</th><th>Студент</th><th>Колледж</th></tr></thead><tbody></tbody></table></div>
+  <div class="row"><button class="acc" id="scale">Таразыны көрсету</button></div>
+  <div class="bar24" id="sbar" hidden></div>
+  <div class="say">Студенттің жетістігі – ата-ананың, колледждің және студенттің бірлескен жауапкершілігі.</div>
+</section>
+
+<section id="s5">
+  <h2>«Баламның төрт тірегі»</h2>
+  <p class="lead">Ата-аналар өз тарапынан жасайтын нақты әрекетін айтады – сіз тиісті тірекке жазасыз. Жазуға 3 минут, бөлісуге 2 минут.</p>
+  <div class="house">
+    <div class="roofw">Баланың болашағы</div>
+    <div class="pillars" id="pil"></div>
+    <div class="base">Іргетас – отбасының қолдауы мен тәрбиесі</div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="final">
+    <h2>Балаға берген ең үлкен сыйымыз – сеніміміз, уақытымыз және дұрыс бағыт-бағдарымыз!</h2>
+    <p class="say">«Балам үшін бір қадам»: алдағы бір аптада баламыз үшін жасайтын бір нақты әрекетті карточкаға жазайық. Кері байланыс: бүгінгі пайдалы ойым, колледжге ұсынысым.</p>
+    <p>Белсенді қатысқандарыңыз үшін рақмет!</p>
+  </div>
+</section>
+
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const S=["Кіріспе","24 сағат","Бағдаршам","Жағдаяттар","Таразы","Төрт тірек","Қорытынды"];
+const D=["Баламды қаншалықты білемін? · 2′","Күн тәртібін талдау · 3′","Пікірге түспен жауап · 5′","Конверттен шешім · 4′","Кім жауапты? · 2′","Үй бейнесі · 5′","Бір қадам, кері байланыс · 5′"];
+const ACT=[["Ұйқы","#0d4a7a",8],["Колледждегі сабақ","#1f78b4",7],["Үй тапсырмасы","#2e9e5b",2],["Телефон, әлеуметтік желі","#e0413a",4],["Үй шаруасы","#8e6bbf",1],["Демалыс, басқа","#f5b301",2]];
+const ST=[
+ ["Баланың оқу үлгеріміне тек оқытушы жауапты.","Жоқ: үлгерім – оқытушы, студент және отбасының ортақ еңбегі."],
+ ["Баламмен күн сайын оның оқу жағдайы туралы сөйлесу маңызды.","Иә: қысқа күнделікті әңгіме баланы қолдау сезімімен қамтамасыз етеді."],
+ ["Төмен баға алған баланы басқа балалармен салыстыру қажет.","Жоқ: салыстыру сенімді жояды. Баланы өзінің кешегі нәтижесімен салыстырған дұрыс."],
+ ["Балаға интернеттегі және қаржылық қауіпсіздікті үйрету маңызды.","Иә: алаяқтық, онлайн-қарыз, жеке деректер туралы алдын ала сөйлесу керек."],
+ ["Бала тәрбиесі – отбасы мен колледждің ортақ міндеті.","Иә: бірізді талап пен тұрақты байланыс нәтиже береді."]];
+const SIT=[
+ ["Балаңыз бір аптада үш рет сабаққа себепсіз келмеген. Сіз бұл туралы топ жетекшісінен білдіңіз.","Алдымен баламен сабырлы сөйлесіп, себебін анықтау; топ жетекшісімен бірге жоспар құру."],
+ ["Балаңыз түнде 2-ге дейін телефонда отырады, таңертең сабаққа кешігеді.","Отбасылық келісім: ұйықтар алдында телефонды бөлек қою, күн тәртібін бірге жасау."],
+ ["Балаңыз топтағы бір студент оны мазақтайтынын, әлеуметтік желіде жаман жазатынын айтты.","Тыңдап, сенетініңізді білдіру; скриншот сақтау; топ жетекшісі мен психологқа жеке хабарлау."],
+ ["Балаңыз «маған бұл мамандық ұнамайды, оқығым келмейді» дейді.","Неге екенін сұрау, кәсіби бағдар маманымен кеңесу, асығыс шешім қабылдамау."],
+ ["Балаңызға интернетте «оңай табыс» ұсынған біреу картасының деректерін сұрапты.","Деректерді ешкімге бермеу, банкке хабарласу; қаржылық алаяқтық туралы бірге оқу."],
+ ["Өндірістік практикада балаңыз қауіпсіздік ережесін сақтамағаны үшін ескерту алды.","Ереже неге маңызды екенін түсіндіру, шебермен байланысу, жауапкершілікті бала өзі сезінуі."],
+ ["Балаңыз бірнеше пәннен қарызы барын жасырып келген, сессия жақын.","Ұрыспай, бірге кесте жасау; оқытушылармен кездесу; аптасына бір рет бірге тексеру."],
+ ["Балаңыз оқуымен қатар кешке жұмыс істегісі келеді.","Оқуға зиян келмейтін уақытты бірге есептеу; басымдық – оқу екенін келісу."]];
+const DUT=["Сабаққа уақытында келу","Үй тапсырмасын орындау","Қауіпсіздік ережелерін түсіндіру","Сабаққа қатысуды бақылау","Сапалы білім беру","Бос уақытты тиімді ұйымдастыру","Колледждің ішкі тәртіп ережелерін сақтау"];
+const PIL=["Сабаққа қатысу","Оқу үлгерімі","Қауіпсіздік","Тәрбие"];
+const PEX=["Күн тәртібін бірге жоспарлаймын","Оқуына қолайлы жағдай жасаймын","Интернет қауіпсіздігі туралы сөйлесемін","Өзім жақсы үлгі көрсетемін"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+
+let st={tab:0,hrs:ACT.map(a=>a[2]),si:0,votes:ST.map(()=>[0,0,0]),used:[],cur:-1,res:DUT.map(()=>[0,0,0]),pil:PEX.map(x=>[x])};
+
+function tab(i){st.tab=i;document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k==i));document.querySelectorAll("nav button").forEach((b,k)=>b.setAttribute("aria-current",k==i));try{location.hash="s"+i}catch(e){}scrollTo(0,0);save()}
+$("nav").innerHTML=S.map((s,i)=>`<button data-go="${i}">${i}. ${s}</button>`).join("");
+$("steps").innerHTML=S.slice(1).map((s,i)=>`<button data-go="${i+1}">${s}<small>${D[i+1]}</small></button>`).join("");
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)tab(+g.dataset.go)});
+
+/* 24h */
+function r24(){const t=st.hrs.reduce((a,b)=>a+b,0);
+ $("bar").innerHTML=ACT.map((a,i)=>st.hrs[i]?`<div style="width:${st.hrs[i]/Math.max(24,t)*100}%;background:${a[1]}">${st.hrs[i]}с</div>`:"").join("");
+ const s=$("sum");s.textContent=`Барлығы: ${t} / 24 сағат`;s.className="sum "+(t==24?"ok":"bad");
+ ACT.forEach((a,i)=>$("v"+i).textContent=st.hrs[i]);
+ const tips=[];if(st.hrs[0]<7)tips.push("Ұйқы 7 сағаттан аз – шаршау мен кешігудің себебі болуы мүмкін.");
+ if(st.hrs[3]>st.hrs[2]*2&&st.hrs[3]>=3)tips.push("Телефонға үй тапсырмасынан едәуір көп уақыт кетеді.");
+ if(st.hrs[2]<1)tips.push("Сабаққа дайындалуға уақыт жетіспейді.");
+ $("tip24").innerHTML="<b>Ойланайық:</b> "+(tips.length?tips.join(" "):"Күн тәртібі теңдестірілген сияқты.")+" Күн тәртібін баламен бірге талқылап, келісім жасаңыз.";save()}
+$("hrs").innerHTML=ACT.map((a,i)=>`<label class="hr"><span>${a[0]}</span><input type="range" min="0" max="12" step="1" id="h${i}" value="${st.hrs[i]}" style="accent-color:${a[1]}"><b id="v${i}"></b></label>`).join("");
+ACT.forEach((a,i)=>$("h"+i).addEventListener("input",e=>{st.hrs[i]=+e.target.value;r24()}));
+
+/* lights */
+function rl(){const v=st.votes[st.si],t=v[0]+v[1]+v[2];$("stmt").textContent="«"+ST[st.si][0]+"»";
+ v.forEach((n,i)=>$("c"+i).textContent=n);$("sno").textContent=`${st.si+1} / ${ST.length}`;
+ $("tally").innerHTML=t?["--red","--yel","--grn"].map((c,i)=>`<div style="width:${v[i]/t*100}%;background:var(${c})"></div>`).join(""):"";
+ $("shint").hidden=true;$("shint").textContent=ST[st.si][1];save()}
+document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{st.votes[st.si][+b.dataset.c]++;rl()}));
+$("sn").onclick=()=>{st.si=(st.si+1)%ST.length;rl()};$("sp").onclick=()=>{st.si=(st.si+ST.length-1)%ST.length;rl()};
+$("sh").onclick=()=>$("shint").hidden=!$("shint").hidden;$("sz").onclick=()=>{st.votes[st.si]=[0,0,0];rl()};
+
+/* envelopes */
+function re(){$("env").innerHTML=SIT.map((s,i)=>`<button data-e="${i}" class="${st.used.includes(i)?"used":""}" aria-label="Конверт ${i+1}">✉ ${i+1}</button>`).join("");
+ const c=$("sit");if(st.cur<0){c.hidden=true}else{c.hidden=false;c.innerHTML=`<h3>Жағдаят ${st.cur+1}</h3><p>${SIT[st.cur][0]}</p><button id="ans">Мүмкін шешім</button><p id="anst" hidden style="font-size:18px;margin-top:12px"><b>Мүмкін шешім:</b> ${SIT[st.cur][1]}</p>`;$("ans").onclick=()=>$("anst").hidden=!$("anst").hidden}save()}
+$("env").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const i=+b.dataset.e;st.cur=i;if(!st.used.includes(i))st.used.push(i);re()});
+
+/* scale */
+const W=["Ата-ана","Студент","Колледж"],WC=["#f5b301","#2e9e5b","#0d4a7a"];
+function rs(){document.querySelector("#tbl tbody").innerHTML=DUT.map((d,i)=>`<tr><td>${i+1}</td><td>${d}</td>${[0,1,2].map(k=>`<td><button data-r="${i},${k}" aria-pressed="${!!st.res[i][k]}" aria-label="${W[k]}">${st.res[i][k]?"✓":"□"}</button></td>`).join("")}</tr>`).join("");save()}
+$("tbl").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const[i,k]=b.dataset.r.split(",").map(Number);st.res[i][k]^=1;rs();if(!$("sbar").hidden)sc()});
+function sc(){const t=[0,1,2].map(k=>st.res.reduce((a,r)=>a+r[k],0)),s=t[0]+t[1]+t[2]||1;const b=$("sbar");b.hidden=false;b.innerHTML=t.map((n,k)=>`<div style="width:${n/s*100}%;background:${WC[k]};${k==0?"color:#10263d":""}">${n?W[k]+" "+n:""}</div>`).join("")}
+$("scale").onclick=sc;
+
+/* pillars */
+function rp(){$("pil").innerHTML=PIL.map((p,i)=>`<div class="pil"><h3>${p}</h3><ul>${st.pil[i].map((x,j)=>`<li>${esc(x)}</li>`).join("")}</ul><form data-p="${i}"><input id="pi${i}" placeholder="Әрекет жазыңыз" aria-label="${p}: әрекет"><button aria-label="Қосу">+</button></form></div>`).join("");save()}
+$("pil").addEventListener("submit",e=>{e.preventDefault();const i=+e.target.dataset.p,inp=$("pi"+i),v=inp.value.trim();if(v){st.pil[i].push(v);rp();$("pi"+i).focus()}});
+
+/* timer */
+let left=0,run=null;const tm=$("tm");
+function rt(){tm.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");tm.classList.toggle("end",run===null&&left===0&&tm.dataset.done==1);$("tgo").textContent=run?"❚❚":"▶"}
+function stop(){clearInterval(run);run=null}
+function go(){if(run){stop();rt();return}if(!left)return;tm.dataset.done=0;run=setInterval(()=>{left--;if(left<=0){left=0;stop();tm.dataset.done=1;beep()}rt()},1000);rt()}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.6)}catch(e){}}
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{stop();left=b.dataset.m*60;tm.dataset.done=0;go()}));
+$("tgo").onclick=go;$("trs").onclick=()=>{stop();left=0;tm.dataset.done=0;rt()};
+
+function save(){}
+function start(d){if(d&&d.st)Object.assign(st,d.st);
+ ACT.forEach((a,i)=>$("h"+i).value=st.hrs[i]);r24();rl();re();rs();rp();
+ const h=+(location.hash.match(/^#s(\d)$/)||[])[1];tab(Number.isInteger(h)&&h<S.length?h:st.tab);rt();
+ window.claude?.hot?.snapshot?.(()=>({st}))}
+addEventListener("hashchange",()=>{const m=location.hash.match(/^#s(\d)$/);if(m&&+m[1]!=st.tab)tab(+m[1])});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
